@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #242135;
+  background: #f5f4f0;
+  --accent: #513866;
+  --text-subtle: #5e596a;
+  --line: #ded8e1;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 70rem; margin: auto; padding: 3.5rem 1.5rem; }
+h1, h2, h3 { line-height: 1.18; letter-spacing: -.025em; margin: 0 0 .4rem; }
+h1 { font-size: clamp(2rem, 4vw, 3.45rem); max-width: 22ch; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.12rem; }
+p { margin: 0; }
+a { color: #553475; text-underline-offset: .15em; }
+code { font-size: .9em; }
+
+.page-header { margin-bottom: 2rem; }
+.page-header p { color: var(--text-subtle); font-size: 1.08rem; margin-top: .7rem; }
+.setup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.panel { background: white; border: 1px solid var(--line); border-radius: .65rem; padding: 1.4rem; }
+main > .panel { margin-top: 1rem; }
+.panel p { color: var(--text-subtle); }
+form, .panel > button, .panel > .button { margin-top: 1rem; }
+label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .28rem; }
+input, select, button, .button { font: inherit; }
+input[type="file"] { display: block; max-width: 100%; margin-bottom: .65rem; }
+input[type="text"], select {
+  background: white;
+  color: inherit;
+  border: 1px solid #867c8d;
+  border-radius: .35rem;
+  min-height: 2.45rem;
+  padding: .38rem .55rem;
+}
+button, .button {
+  border-radius: .38rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  padding: .47rem .85rem;
+  font-weight: 650;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+}
+button:hover:not(:disabled), .button:hover { background: #3c2350; border-color: #3c2350; color: white; }
+.secondary { color: #513866; background: white; }
+button:disabled, input:disabled { opacity: .66; cursor: default; }
+:focus-visible { outline: 3px solid #8657af; outline-offset: 3px; }
+
+.section-header { display: flex; justify-content: space-between; gap: .75rem; align-items: start; }
+.correction { background: #f8f6fb; border: 1px solid #ddd2e8; border-radius: .5rem; padding: 1rem; }
+.form-row { display: flex; align-items: end; gap: .55rem; flex-wrap: wrap; margin-top: .7rem; }
+.field { min-width: 0; }
+.field input { max-width: 100%; }
+.table-wrap { margin-top: 1rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .6rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { font-size: .85rem; color: var(--text-subtle); }
+td { overflow-wrap: anywhere; }
+td:last-child { white-space: nowrap; width: 1%; }
+td button { font-size: .85rem; padding: .34rem .55rem; }
+.film-detail { display: block; color: var(--text-subtle); font-size: .84rem; }
+.mobile-cell-label { display: none; }
+.pending { color: #7d5415; }
+progress { display: block; width: 100%; margin-top: .75rem; accent-color: var(--accent); }
+p.notice { background: #f2eef6; color: #42354e; border-radius: .32rem; margin-top: .75rem; padding: .55rem .7rem; }
+p.error { background: #f9e9e9; color: #782f38; }
+p.success { background: #eef4ea; color: #30502b; }
+#connection-error { margin: 0 0 1rem; }
+#apply-failures { margin-bottom: 0; }
+
+@media (max-width: 42rem) {
+  main { padding: 2rem .85rem; }
+  .setup { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 1rem; }
+  .section-header { flex-direction: column; }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-wrap table, .table-wrap tbody { display: block; }
+  .table-wrap tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .7rem;
+    border-bottom: 1px solid var(--line);
+    padding: .55rem 0;
+  }
+  .table-wrap td { display: block; border: 0; padding: .1rem 0; }
+  .table-wrap td:last-child {
+    grid-column: 1 / -1;
+    width: auto;
+    white-space: normal;
+  }
+  .table-wrap td:has(button) { margin-top: .25rem; }
+  .mobile-cell-label { display: block; font-size: .8rem; color: var(--text-subtle); font-weight: 650; }
+}

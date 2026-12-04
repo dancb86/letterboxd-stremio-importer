@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letterboxd to Stremio importer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>Letterboxd to Stremio importer</h1>
+      <p>Mark the movies from your Letterboxd diary as watched in Stremio.</p>
+    </header>
+
+    <noscript>Enable JavaScript to use this importer.</noscript>
+    <p id="connection-error" class="notice error" role="alert" hidden></p>
+
+    <div class="setup">
+      <section class="panel" aria-labelledby="diary-heading">
+        <h2 id="diary-heading">Letterboxd diary</h2>
+        <p>In <a href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener noreferrer">Letterboxd settings</a>, choose <strong>Export your data</strong> and extract <code>diary.csv</code> from the ZIP file.</p>
+        <form id="diary-form">
+          <label for="diary-file">diary.csv file</label>
+          <input id="diary-file" type="file" accept=".csv,text/csv" required>
+          <button id="diary-button" type="submit">Load diary</button>
+        </form>
+        <progress id="diary-progress" aria-label="Diary matching progress" hidden></progress>
+        <p id="diary-status" class="notice" role="status" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="account-heading">
+        <h2 id="account-heading">Stremio account</h2>
+        <p>Generate a link and authorize the connection on the official Stremio website.</p>
+        <button id="link-button" type="button">Generate Stremio link</button>
+        <a id="account-link" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>Open Stremio</a>
+        <p id="account-status" class="notice" role="status" hidden></p>
+      </section>
+    </div>
+
+    <section class="panel" id="review" aria-labelledby="review-heading" hidden>
+      <header class="section-header">
+        <div>
+          <h2 id="review-heading">Review movies</h2>
+          <p id="review-summary"></p>
+        </div>
+        <div class="filter">
+          <label for="review-filter">Show</label>
+          <select id="review-filter">
+            <option value="all">All movies</option>
+            <option value="unresolved">Needs review</option>
+            <option value="resolved">Matched movies</option>
+          </select>
+        </div>
+      </header>
+
+      <form id="correction-form" class="correction" hidden>
+        <h3 id="correction-heading"></h3>
+        <p id="correction-hint">Enter the movie’s IMDb ID. It starts with <code>tt</code> and appears in the URL of the movie’s IMDb page.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="imdb-id">IMDb ID</label>
+            <input id="imdb-id" placeholder="tt1392170" pattern="tt[0-9]+" type="text" required autocomplete="off" spellcheck="false" aria-describedby="correction-hint">
+          </div>
+          <button id="correction-button" type="submit">Confirm IMDb ID</button>
+          <button id="correction-cancel" class="secondary" type="button">Close</button>
+        </div>
+      </form>
+      <p id="correction-status" class="notice" role="status" hidden></p>
+
+      <div class="table-wrap">
+        <table role="table" aria-labelledby="review-heading">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">Diary movie</th>
+              <th role="columnheader" scope="col">Stremio match</th>
+              <th role="columnheader" scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="movies" role="rowgroup"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel apply-panel" aria-labelledby="apply-heading">
+      <h2 id="apply-heading">Mark as watched</h2>
+      <p id="apply-description">Load your diary and link your Stremio account to continue.</p>
+      <button id="apply-button" type="button" disabled>Mark movies</button>
+      <progress id="apply-progress" aria-label="Watched status update progress" hidden></progress>
+      <p id="apply-status" class="notice" role="status" hidden></p>
+      <ul id="apply-failures" hidden></ul>
+    </section>
+  </main>
+</body>
+</html>

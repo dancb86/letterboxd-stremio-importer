@@ -1,0 +1,13 @@
+{
+  "name": "letterboxd-stremio-importer",
+  "version": "1.0.0",
+  "description": "Import a Letterboxd diary into the watched status of your Stremio account.",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
